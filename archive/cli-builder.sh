@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 help_text="
 NAME
   cli-builder - A bash script which generates a CLI bash script from a definition file.
@@ -133,7 +133,7 @@ CMAG="\x1b[95m"
 CWHI="\x1b[97m"
 CDEF="\x1b[0m"
 
-echo '#!/bin/bash
+echo '#!/usr/bin/env bash
 
 debug_yn=n
 if [[ "$1" == "-d" ]]; then
