@@ -1,6 +1,6 @@
 # R
 
-*Generated: 2026-09-14 17:03*
+*Generated: 2026-11-26 09:06*
 
 
 ## HELP
@@ -17,11 +17,9 @@
 **`halt mdm (rhm)`**
 
 
-## ES / Postgres
+## HO Borders
 
-**`start es (rse)`**
-
-**`start postgres (rsp)`**
+**`restart hob (rrh)`**
 
 
 ## CLI-BUILDER

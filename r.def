@@ -17,15 +17,11 @@ halt mdm (hm) ::
     mjn-stop-mdm
 
 # ------------------------------------------------------------------------------------------------------------
-= ES / Postgres
+= HO Borders
 # ------------------------------------------------------------------------------------------------------------
 
-start es (se) ::
-    mjn-start-es-pg es
-
-start postgres (sp) ::
-    mjn-start-es-pg pg
-
+restart hob (rh) ::
+    docker compose -f $HOME/ho-borders-poc/docker/docker-compose-apps.yml restart
 
 # ------------------------------------------------------------------------------------------------------------
 = CLI-BUILDER
