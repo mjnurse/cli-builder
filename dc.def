@@ -45,9 +45,12 @@ errs (er) [<-f>] ::
     echo "" > /tmp/docker_err_p
     while [[ true ]]; do
         for c in $(docker ps --format '{{.Names}}'); do
-            docker logs $c 2>&1 | grep "ERROR:" | sed "s/^/$c: /"
+            docker logs $c 2>&1 | grep "ERROR " | sed "s/^/$c: /"
         done > /tmp/docker_err_c
-        grep -Fxvf /tmp/docker_err_p /tmp/docker_err_c
+        d="$(grep -Fxvf /tmp/docker_err_p /tmp/docker_err_c)"
+        if [[ "$d" != "" ]]; then
+            echo -e "$d\n--------------------"
+        fi
         mv -f /tmp/docker_err_c /tmp/docker_err_p
         if [[ $1 != -f ]]; then break; fi
         sleep 2

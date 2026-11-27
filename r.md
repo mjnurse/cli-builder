@@ -1,11 +1,16 @@
 # R
 
-*Generated: 2026-11-26 09:06*
+*Generated: 2026-11-26 13:36*
 
 
 ## HELP
 
 **`help (rhe) [filter]`** - Show help, optionally filtered by pattern
+
+
+## General
+
+**`edit run def (rerd)`**
 
 
 ## MDM
@@ -19,7 +24,11 @@
 
 ## HO Borders
 
+**`start hob (rsh)`**
+
 **`restart hob (rrh)`**
+
+**`halt hob (rhh)`**
 
 
 ## CLI-BUILDER

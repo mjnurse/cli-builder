@@ -16,12 +16,15 @@ _r_complete() {
     done
 
 }
-complete -F _r_complete r @rhe @rsm @rrm @rhm @rrh @rcba
+complete -F _r_complete r @rhe @rerd @rsm @rrm @rhm @rsh @rrh @rhh @rcba
 
 # Shortcut aliases
 alias @rhe='r rhe'
+alias @rerd='r rerd'
 alias @rsm='r rsm'
 alias @rrm='r rrm'
 alias @rhm='r rhm'
+alias @rsh='r rsh'
 alias @rrh='r rrh'
+alias @rhh='r rhh'
 alias @rcba='r rcba'
