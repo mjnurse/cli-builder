@@ -16,14 +16,21 @@ cmd export PAGER=cat
 
 connect (c) [<db_name>] ::
     psql --host $PG_HOST -p $PG_PORT -d ${1:-$PG_DB} -U $PG_USER
+    !! cat /tmp/pg_db_list
 
-set connection defaults (scd) <host> <port> <db_name> <username> <password> ::
+set connection defaults (scd) <host> <port> <db_name> <username> <PASSWORD> ::
     echo "# Created: $(date)" > ./pg_conn_defaults
     echo "export PG_HOST=\"$1\"" >> ./pg_conn_defaults
     echo "export PG_PORT=\"$2\"" >> ./pg_conn_defaults
     echo "export PG_DB=\"$3\"" >> ./pg_conn_defaults
     echo "export PG_USER=\"$4\"" >> ./pg_conn_defaults
-    echo "export PG_password=\"$5\"" >> ./pg_conn_defaults
+    echo "export PG_PASSWORD=\"$5\"" >> ./pg_conn_defaults
+
+print connection details (pcd) ::
+    echo pg_conn_details
+    echo ---------------
+    cat ./pg_conn_defaults
+    echo
 
 # -------------------------------------------------------------------------------------------------
 = DICTIONARY
@@ -31,6 +38,7 @@ set connection defaults (scd) <host> <port> <db_name> <username> <password> ::
 
 describe (d) <db_name> <schema_name> <object_name> ::
     psql --host $PG_HOST -p $PG_PORT -d $1 -U $PG_USER -c "\d \"$2\".\"$3\""
+    !! cat /tmp/pg_db_list
 
 cmd cld='
     SELECT
@@ -49,7 +57,6 @@ cmd cld='
 list databases (ld) ::
     psql -t --host $PG_HOST -p $PG_PORT -U $PG_USER -c "SELECT datname FROM pg_database" > /tmp/pg_db_list
     psql --host $PG_HOST -p $PG_PORT -U $PG_USER -c "$cld"
-    # psql --host $PG_HOST -p $PG_PORT -d $PG_DB -U $PG_USER -c "\l"
 
 cmd iq="
     SELECT
@@ -94,6 +101,7 @@ cmd sq="
 list schema (ls) [<db_name>] ::
     echo "DATABASE: ${1:-$PG_DB}"
     psql --host $PG_HOST -p $PG_PORT -d ${1:-$PG_DB} -U $PG_USER -c "${sq}"
+    !! cat /tmp/pg_db_list
 
 cmd tq="
     SELECT
@@ -114,6 +122,7 @@ cmd tq="
 
 list tables (lt) <db_name> [<schema_name>] ::
     psql --host $PG_HOST -p $PG_PORT -d $1 -U $PG_USER -c "${tq//SCHEMANAME/$2}"
+    !! cat /tmp/pg_db_list
 
 cmd oq="
     WITH objs AS (
@@ -186,6 +195,7 @@ cmd sq="
 
 search dictionary (sd) <db_name> <search_term> ::
     psql --host $PG_HOST -p $PG_PORT -d $1 -U $PG_USER -c "${sq//SEARCHTERM/$2}"
+    !! cat /tmp/pg_db_list
     ## % matches multiple chars (inc. none), _ matches a single char
 
 # -------------------------------------------------------------------------------------------------
@@ -194,10 +204,12 @@ search dictionary (sd) <db_name> <search_term> ::
 
 run sql (rs) <db_name> <sql> ::
     psql --host $PG_HOST -p $PG_PORT -d $1 -U $PG_USER -c "$2"
+    !! cat /tmp/pg_db_list
 
 select all (sa) <db_name> [<schema_name>] <table_name> ::
     if [[ "$3" == "" ]]; then tn="\"$2\""; sn=""; else tn="\"$3\""; sn="\"$2\"."; fi
     psql --host $PG_HOST -p $PG_PORT -d $1 -U $PG_USER -c 'SELECT * FROM '${sn}${tn}
+    !! cat /tmp/pg_db_list
 
 truncate table (tt) <db_name> [<schema_name>] <table_name> ::
     if [[ "$3" == "" ]]; then tn="\"$2\""; sn=""; else tn="\"$3\""; sn="\"$2\"."; fi
@@ -205,3 +217,4 @@ truncate table (tt) <db_name> [<schema_name>] <table_name> ::
     if [[ ${yn^} == Y ]]; then
         psql --host $PG_HOST -p $PG_PORT -d $1 -U $PG_USER -c 'TRUNCATE TABLE '${sn}${tn}
     fi
+    !! cat /tmp/pg_db_list

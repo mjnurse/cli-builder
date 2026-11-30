@@ -15,16 +15,41 @@ _pg_complete() {
         prev="${COMP_WORDS[COMP_CWORD-$prev_step]}"
     done
 
+        if [[ "$all" == "connect" || "$prev" == "pc" || "$prev" == "@pc" ]]; then
+            COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
+        fi
+        if [[ "$all" == "describe" || "$prev" == "pd" || "$prev" == "@pd" ]]; then
+            COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
+        fi
         if [[ "$all" == "list indices" || "$prev" == "pli" || "$prev" == "@pli" ]]; then
             COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
         fi
+        if [[ "$all" == "list schema" || "$prev" == "pls" || "$prev" == "@pls" ]]; then
+            COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
+        fi
+        if [[ "$all" == "list tables" || "$prev" == "plt" || "$prev" == "@plt" ]]; then
+            COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
+        fi
+        if [[ "$all" == "search dictionary" || "$prev" == "psd" || "$prev" == "@psd" ]]; then
+            COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
+        fi
+        if [[ "$all" == "run sql" || "$prev" == "prs" || "$prev" == "@prs" ]]; then
+            COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
+        fi
+        if [[ "$all" == "select all" || "$prev" == "psa" || "$prev" == "@psa" ]]; then
+            COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
+        fi
+        if [[ "$all" == "truncate table" || "$prev" == "ptt" || "$prev" == "@ptt" ]]; then
+            COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
+        fi
 }
-complete -F _pg_complete pg @phe @pc @pscd @pd @pld @pli @pls @plt @plo @psd @prs @psa @ptt
+complete -F _pg_complete pg @phe @pc @pscd @ppcd @pd @pld @pli @pls @plt @plo @psd @prs @psa @ptt
 
 # Shortcut aliases
 alias @phe='pg phe'
 alias @pc='pg pc'
 alias @pscd='pg pscd'
+alias @ppcd='pg ppcd'
 alias @pd='pg pd'
 alias @pld='pg pld'
 alias @pli='pg pli'

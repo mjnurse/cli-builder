@@ -26,7 +26,7 @@ if [[ "$1" == "help" || "$1" == "gihe" ]]; then
    echo -e "\x1b[92mGIT\x1b[0m"
    echo -e "\x1b[92m---\x1b[0m"
    
-   echo -e "\x1b[95mgenerated:2026-11-26 13:36\x1b[0m"
+   echo -e "\x1b[95mgenerated:2026-11-30 14:11\x1b[0m"
    echo
    filter="$1"
    if [[ -n "$filter" ]]; then

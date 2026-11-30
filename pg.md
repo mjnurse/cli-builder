@@ -1,6 +1,6 @@
 # PG
 
-*Generated: 2026-11-30 11:04*
+*Generated: 2026-11-30 14:50*
 
 
 ## HELP
@@ -12,7 +12,9 @@
 
 **`connect (pc) [db_name]`**
 
-**`set connection defaults (pscd) <host> <port> <db_name> <username> <password>`**
+**`set connection defaults (pscd) <host> <port> <db_name> <username> <PASSWORD>`**
+
+**`print connection details (ppcd)`**
 
 
 ## DICTIONARY

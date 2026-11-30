@@ -29,10 +29,15 @@ list containers (ps) [<-d>|<-f>] ::
     if [[ $1 == -f ]]; then watch dc dps
     elif [[ $1 == -d ]]; then docker ps --all
     else
-        tmp="$(docker ps --all --format 'table {{.ID}}\t{{.Names}}\t{{.Status}}\t{{.Size}}')"
+        tmp="$(docker ps --all --format 'table {{.ID}}\t{{.Names}}\t{{.Status}}\t{{.Size}}' | sed 's/About a/1/')"
+        max_line_len=$(printf '%s\n' "$tmp" | awk '{ if (length > max) max = length } END { print max }')
+        printf -v line '%*s' "$max_line_len" ''
+        line="$(printf '%s\n' "${line// /-}")"
         echo "$tmp" | head -n1
-        echo "$tmp" | tail -n+2 | grep 'Up [0-9]* min' | sort -k2,2
-        echo "$tmp" | tail -n+2 | grep -v 'Up [0-9]* min' | sort -k 2,2
+        echo $line
+        echo "$tmp" | tail -n+2 | grep -E 'Up [0-9]+ (sec|min|hour)' | sort -k2,2
+        echo $line
+        echo "$tmp" | tail -n+2 | grep -v -E 'Up [0-9]+ (sec|min|hour)' | sort -k 2,2
     fi
     ## -d: show details -f: watch/follow
 
