@@ -22,7 +22,7 @@ if [[ "$1" == "help" || "$1" == "phe" ]]; then
    usage="\x1b[95mhelp \x1b[96m(phe)\x1b[97m [filter]\x1b[92m # Show help, optionally filtered by pattern\x1b[0m"
    check_params $# 0 "Usage: $usage"
    
-   echo -e "\x1b[95mgenerated:2026-11-26 13:36\x1b[0m"
+   echo -e "\x1b[95mgenerated:2026-11-30 11:04\x1b[0m"
    echo
    filter="$1"
    if [[ -n "$filter" ]]; then
@@ -105,7 +105,8 @@ if [[ "$1 $2" == "list databases" || "$1" == "pld" ]]; then
    [[ "$1" == "pld" ]] && shift || shift 2
    usage="\x1b[95mlist databases \x1b[96m(pld)\x1b[97m\x1b[0m"
    check_params $# 0 "Usage: $usage"
-   print_command " psql --host $PG_HOST -p $PG_PORT -U $PG_USER -c \"$cld\""
+   print_command " psql -t --host $PG_HOST -p $PG_PORT -U $PG_USER -c \"SELECT datname FROM pg_database\" > /tmp/pg_db_list; psql --host $PG_HOST -p $PG_PORT -U $PG_USER -c \"$cld\""
+   psql -t --host $PG_HOST -p $PG_PORT -U $PG_USER -c "SELECT datname FROM pg_database" > /tmp/pg_db_list
    psql --host $PG_HOST -p $PG_PORT -U $PG_USER -c "$cld"
    exit
 fi

@@ -15,6 +15,9 @@ _pg_complete() {
         prev="${COMP_WORDS[COMP_CWORD-$prev_step]}"
     done
 
+        if [[ "$all" == "list indices" || "$prev" == "pli" || "$prev" == "@pli" ]]; then
+            COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
+        fi
 }
 complete -F _pg_complete pg @phe @pc @pscd @pd @pld @pli @pls @plt @plo @psd @prs @psa @ptt
 
