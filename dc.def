@@ -29,7 +29,7 @@ list containers (ps) [<-d>|<-f>] ::
     if [[ $1 == -f ]]; then watch dc dps
     elif [[ $1 == -d ]]; then docker ps --all
     else
-        tmp="$(docker ps --all --format 'table {{.ID}}\t{{.Names}}\t{{.Status}}\t{{.Size}}' | sed 's/About a/1/')"
+        tmp="$(docker ps --all --format 'table {{.ID}}\t{{.Names}}\t{{.Status}}\t{{.Size}}' | sed 's/About an*/1/')"
         max_line_len=$(printf '%s\n' "$tmp" | awk '{ if (length > max) max = length } END { print max }')
         printf -v line '%*s' "$max_line_len" ''
         line="$(printf '%s\n' "${line// /-}")"
