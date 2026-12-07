@@ -35,8 +35,10 @@ list containers (ps) [<-d>|<-f>] ::
         line="$(printf '%s\n' "${line// /-}")"
         echo "$tmp" | head -n1
         echo $line
-        echo "$tmp" | tail -n+2 | grep -E 'Up [0-9]+ (sec|min|hour)' | sort -k2,2
-        echo $line
+        echo "$tmp" | tail -n+2 | grep -E 'Up [0-9]+ (sec|min|hour)' | sort -k2,2 | tee /tmp/dc_dps
+        if [ -s /tmp/dc_dps ]; then
+            echo $line
+        fi
         echo "$tmp" | tail -n+2 | grep -v -E 'Up [0-9]+ (sec|min|hour)' | sort -k 2,2
     fi
     ## -d: show details -f: watch/follow
