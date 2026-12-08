@@ -40,7 +40,7 @@ _dc_complete() {
             COMPREPLY=( $(compgen -W "$(docker network ls --format '{{.Name}}')" -- "$cur") )
         fi
 }
-complete -F _dc_complete dc @dhe @dli @drm @dps @dlo @der @dpu @dmv @dre @dru @dsh @dst @ds @dso @dcb @dcdo @dcls @dcre @dct @dcup @dcbup @dln @dpn @drn @dspa @dvls
+complete -F _dc_complete dc @dhe @dli @drm @dps @dlo @der @dpu @dmv @dre @dru @dsh @dst @ds @dso @dcb @dcdo @dcls @dcre @dct @dcup @dcbup @dln @dpn @drn @dspa @dvls @d
 
 # Shortcut aliases
 alias @dhe='dc dhe'
@@ -69,3 +69,4 @@ alias @dpn='dc dpn'
 alias @drn='dc drn'
 alias @dspa='dc dspa'
 alias @dvls='dc dvls'
+alias @d='dc help'

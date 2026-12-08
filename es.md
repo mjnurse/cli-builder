@@ -8,7 +8,7 @@ CLI uses environment variables:
 - ES_AUTH (default: <blank> - no auth required)
 Use command show settings (ss) to see environment variable values.
 
-*Generated: 2026-11-30 14:11*
+*Generated: 2026-12-08 10:24*
 
 
 ## HELP

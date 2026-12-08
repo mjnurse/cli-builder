@@ -6,7 +6,8 @@ aliasLeadChars: gi
 = GENERAL
 # ---------------------------------------------------------------------------------------
 
-add commit push (acp) [<-f|--force>] [<message>] ::
+
+add commit (ac) [<-f|--force>] [<message>] ::
     force_yn=n
     if [[ $1 == -f || $1 == --force ]]; then
         force_yn=y
@@ -20,11 +21,20 @@ add commit push (acp) [<-f|--force>] [<message>] ::
     [ -f ./gen-readme ] && ./gen-readme
     git add .
     git status
-    if [[ "$1" != "-f" ]]; then
+    echo "Commit message: $message"
+    if [[ "${force_yn^}" != "Y" ]]; then
         read -p 'Press a key to continue, CTRL-C to abort' dummy
     fi
-    git commit -m 'Various'
+    git commit -m "$message"
+
+add commit push (acp) [<-f|--force>] [<message>] ::
+    gi gac "$*"
     git push origin
+
+list authorised users (lau) [<filter>] ::
+    f="${1//\*/\.\*}"
+    gh api repos/{owner}/{repo}/collaborators --paginate --jq '.[] | "\(.login)  \(.role_name)"' | grep "$f"
+    ## Filter can use "*" to match 0 or more characters
 
 list branches local (lbl) [-d] ::
     if [[ $1 == -d ]]; then
@@ -45,11 +55,14 @@ list branches remote (lbr) [-d] ::
 clone (c) <url> ::
     git clone $1
 
+create branch (cb) <branch-name> ::
+    git checkout -b $1 ## (git checkout -b)
+
 create archive (ca) <name> ::
     git archive --format-zip HEAD -o $1.zip
     ## Create <name>.zip - contains the contents of the current checked out repo (no .git)
 
-create bundle (cb) <name> ::
+create bundle (cbu) <name> ::
     git bundle create $1.bundle --all
     ## Creates <name>.bundle - contains the repo with history
 
@@ -105,3 +118,36 @@ status (s) :: git status
 
 switch branch (sb) <branch-name> ::
     git checkout $1 ## (git checkout)
+
+# ---------------------------------------------------------------------------------------
+= PULL REQUESTS
+# ---------------------------------------------------------------------------------------
+
+pull request create (prc) ::
+    gh pr create --fill
+    ## Create a pull request for the current branch
+
+pull request view (prv) ::
+    gh pr view
+
+pull request add general comment (pragc) <comment> [<pr_number>] ::
+    gh pr comment $2 --body "$1"
+
+pull request view comments (prvc) [<pr_number>] ::
+  if [ -n "$1" ]; then
+    n=$1
+  else
+    n=$(gh pr view --json number --jq .number) || return
+  fi
+  echo "=== PR #$n: conversation ==="
+  gh pr view "$n" --json comments --jq '.comments[] | "[\(.createdAt)] \(.author.login):\n\(.body)\n"'
+  echo "=== Review summaries ==="
+  gh pr view "$n" --json reviews --jq '.reviews[] | "[\(.submittedAt)] \(.author.login) (\(.state)):\n\(.body)\n"'
+  echo "=== Inline code comments ==="
+  gh api "repos/{owner}/{repo}/pulls/$n/comments" --paginate --jq '.[] | "[\(.created_at)] \(.user.login) on \(.path):\(.line // .original_line)\n\(.body)\n"'
+
+pull request assign (pra) <username> [<pr_number>] ::
+    gh pr edit $2 --add-assignee $1
+
+pull request add reviewer (prar) <username> [<pr_number>] ::
+    gh pr edit $2 --add-reviewer $1

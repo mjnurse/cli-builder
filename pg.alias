@@ -43,7 +43,7 @@ _pg_complete() {
             COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
         fi
 }
-complete -F _pg_complete pg @phe @pc @pscd @ppcd @pd @pld @pli @pls @plt @plo @psd @prs @psa @ptt
+complete -F _pg_complete pg @phe @pc @pscd @ppcd @pd @pld @pli @pls @plt @plo @psd @prs @psa @ptt @p
 
 # Shortcut aliases
 alias @phe='pg phe'
@@ -60,3 +60,4 @@ alias @psd='pg psd'
 alias @prs='pg prs'
 alias @psa='pg psa'
 alias @ptt='pg ptt'
+alias @p='pg help'

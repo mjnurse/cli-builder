@@ -16,7 +16,7 @@ _gc_complete() {
     done
 
 }
-complete -F _gc_complete gc @ghe @gal @gar @gcl @gpg @gpl @gps @gcil @gkcl
+complete -F _gc_complete gc @ghe @gal @gar @gcl @gpg @gpl @gps @gcil @gkcl @g
 
 # Shortcut aliases
 alias @ghe='gc ghe'
@@ -28,3 +28,4 @@ alias @gpl='gc gpl'
 alias @gps='gc gps'
 alias @gcil='gc gcil'
 alias @gkcl='gc gkcl'
+alias @g='gc help'

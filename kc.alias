@@ -16,7 +16,7 @@ _kc_complete() {
     done
 
 }
-complete -F _kc_complete kc @khe @kga @kg @kl @kgn @kgp @kdp @kgpv @kgpvc @kgse @kdse @kgs @kds @kgss @kdss
+complete -F _kc_complete kc @khe @kga @kg @kl @kgn @kgp @kdp @kgpv @kgpvc @kgse @kdse @kgs @kds @kgss @kdss @k
 
 # Shortcut aliases
 alias @khe='kc khe'
@@ -34,3 +34,4 @@ alias @kgs='kc kgs'
 alias @kds='kc kds'
 alias @kgss='kc kgss'
 alias @kdss='kc kdss'
+alias @k='kc help'

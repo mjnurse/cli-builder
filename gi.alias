@@ -16,16 +16,19 @@ _gi_complete() {
     done
 
 }
-complete -F _gi_complete gi @gihe @giacp @gilbl @gilbr @gic @gica @gicb @gif @gih @gipu @gipo @giscm @gis @gisb
+complete -F _gi_complete gi @gihe @giac @giacp @gilau @gilbl @gilbr @gic @gicb @gica @gicbu @gif @gih @gipu @gipo @giscm @gis @gisb @giprc @giprv @gipragc @giprvc @gipra @giprar @gi
 
 # Shortcut aliases
 alias @gihe='gi gihe'
+alias @giac='gi giac'
 alias @giacp='gi giacp'
+alias @gilau='gi gilau'
 alias @gilbl='gi gilbl'
 alias @gilbr='gi gilbr'
 alias @gic='gi gic'
-alias @gica='gi gica'
 alias @gicb='gi gicb'
+alias @gica='gi gica'
+alias @gicbu='gi gicbu'
 alias @gif='gi gif'
 alias @gih='gi gih'
 alias @gipu='gi gipu'
@@ -33,3 +36,10 @@ alias @gipo='gi gipo'
 alias @giscm='gi giscm'
 alias @gis='gi gis'
 alias @gisb='gi gisb'
+alias @giprc='gi giprc'
+alias @giprv='gi giprv'
+alias @gipragc='gi gipragc'
+alias @giprvc='gi giprvc'
+alias @gipra='gi gipra'
+alias @giprar='gi giprar'
+alias @gi='gi help'

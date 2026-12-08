@@ -457,6 +457,13 @@ fi
 echo "Try \"{cli_name} help\" for more information."
 '''
     
+    # Bare lead alias (e.g. @gi) shows help, unless a command already uses that name
+    help_cmd = next((i[1] for i in cmds if i[0] == 'cmd' and i[1].keys == ['help']), None)
+    if help_cmd:
+        lead = help_cmd.shortcut[:-2]
+        if lead and not any(a.startswith(f"alias @{lead}=") for a in aliases):
+            aliases.append(f"alias @{lead}='{cli_name} help'")
+
     return script, aliases, comp_opts
 
 def gen_alias_file(cli_name, aliases, comp_opts):

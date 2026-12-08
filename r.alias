@@ -16,7 +16,7 @@ _r_complete() {
     done
 
 }
-complete -F _r_complete r @rhe @rerd @rsm @rrm @rhm @rsh @rrh @rhh @rcba
+complete -F _r_complete r @rhe @rerd @rsm @rrm @rhm @rsh @rrh @rhh @rcba @r
 
 # Shortcut aliases
 alias @rhe='r rhe'
@@ -28,3 +28,4 @@ alias @rsh='r rsh'
 alias @rrh='r rrh'
 alias @rhh='r rhh'
 alias @rcba='r rcba'
+alias @r='r help'

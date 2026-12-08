@@ -26,7 +26,7 @@ if [[ "$1" == "help" || "$1" == "gihe" ]]; then
    echo -e "\x1b[92mGIT\x1b[0m"
    echo -e "\x1b[92m---\x1b[0m"
    
-   echo -e "\x1b[95mgenerated:2026-11-30 14:11\x1b[0m"
+   echo -e "\x1b[95mgenerated:2026-12-08 10:24\x1b[0m"
    echo
    filter="$1"
    if [[ -n "$filter" ]]; then
@@ -51,11 +51,11 @@ if [[ "$1" == "help" || "$1" == "gihe" ]]; then
 fi
 section="GENERAL"
 
-if [[ "$1 $2 $3" == "add commit push" || "$1" == "giacp" ]]; then
-   [[ "$1" == "giacp" ]] && shift || shift 3
-   usage="\x1b[95madd commit push \x1b[96m(giacp)\x1b[97m [-f|--force] [message]\x1b[0m"
+if [[ "$1 $2" == "add commit" || "$1" == "giac" ]]; then
+   [[ "$1" == "giac" ]] && shift || shift 2
+   usage="\x1b[95madd commit \x1b[96m(giac)\x1b[97m [-f|--force] [message]\x1b[0m"
    check_params $# 0 "Usage: $usage"
-   print_command " force_yn=n; if [[ $1 == -f || $1 == --force ]]; then; force_yn=y; shift; fi; if [[ \"$1\" == \"\" ]]; then; message=\"Various\"; else; message=\"$1\"; fi; [ -f ./gen-readme ] && ./gen-readme; git add .; git status; if [[ \"$1\" != \"-f\" ]]; then; read -p 'Press a key to continue, CTRL-C to abort' dummy; fi; git commit -m 'Various'; git push origin"
+   print_command " force_yn=n; if [[ $1 == -f || $1 == --force ]]; then; force_yn=y; shift; fi; if [[ \"$1\" == \"\" ]]; then; message=\"Various\"; else; message=\"$1\"; fi; [ -f ./gen-readme ] && ./gen-readme; git add .; git status; echo \"Commit message: $message\"; if [[ \"${force_yn^}\" != \"Y\" ]]; then; read -p 'Press a key to continue, CTRL-C to abort' dummy; fi; git commit -m \"$message\""
    force_yn=n
    if [[ $1 == -f || $1 == --force ]]; then
        force_yn=y
@@ -69,11 +69,31 @@ if [[ "$1 $2 $3" == "add commit push" || "$1" == "giacp" ]]; then
    [ -f ./gen-readme ] && ./gen-readme
    git add .
    git status
-   if [[ "$1" != "-f" ]]; then
+   echo "Commit message: $message"
+   if [[ "${force_yn^}" != "Y" ]]; then
        read -p 'Press a key to continue, CTRL-C to abort' dummy
    fi
-   git commit -m 'Various'
+   git commit -m "$message"
+   exit
+fi
+
+if [[ "$1 $2 $3" == "add commit push" || "$1" == "giacp" ]]; then
+   [[ "$1" == "giacp" ]] && shift || shift 3
+   usage="\x1b[95madd commit push \x1b[96m(giacp)\x1b[97m [-f|--force] [message]\x1b[0m"
+   check_params $# 0 "Usage: $usage"
+   print_command " gi gac \"$*\"; git push origin"
+   gi gac "$*"
    git push origin
+   exit
+fi
+
+if [[ "$1 $2 $3" == "list authorised users" || "$1" == "gilau" ]]; then
+   [[ "$1" == "gilau" ]] && shift || shift 3
+   usage="\x1b[95mlist authorised users \x1b[96m(gilau)\x1b[97m [filter]\x1b[92m # Filter can use "*" to match 0 or more characters\x1b[0m"
+   check_params $# 0 "Usage: $usage"
+   print_command " f=\"${1//\*/\.\*}\"; gh api repos/{owner}/{repo}/collaborators --paginate --jq '.[] | \"\(.login)  \(.role_name)\"' | grep \"$f\""
+   f="${1//\*/\.\*}"
+   gh api repos/{owner}/{repo}/collaborators --paginate --jq '.[] | "\(.login)  \(.role_name)"' | grep "$f"
    exit
 fi
 
@@ -112,6 +132,15 @@ if [[ "$1" == "clone" || "$1" == "gic" ]]; then
    exit
 fi
 
+if [[ "$1 $2" == "create branch" || "$1" == "gicb" ]]; then
+   [[ "$1" == "gicb" ]] && shift || shift 2
+   usage="\x1b[95mcreate branch \x1b[96m(gicb)\x1b[97m <branch-name>\x1b[92m # (git checkout -b)\x1b[0m"
+   check_params $# 1 "Usage: $usage"
+   print_command " git checkout -b $1"
+   git checkout -b $1
+   exit
+fi
+
 if [[ "$1 $2" == "create archive" || "$1" == "gica" ]]; then
    [[ "$1" == "gica" ]] && shift || shift 2
    usage="\x1b[95mcreate archive \x1b[96m(gica)\x1b[97m <name>\x1b[92m # Create <name>.zip - contains the contents of the current checked out repo (no .git)\x1b[0m"
@@ -121,9 +150,9 @@ if [[ "$1 $2" == "create archive" || "$1" == "gica" ]]; then
    exit
 fi
 
-if [[ "$1 $2" == "create bundle" || "$1" == "gicb" ]]; then
-   [[ "$1" == "gicb" ]] && shift || shift 2
-   usage="\x1b[95mcreate bundle \x1b[96m(gicb)\x1b[97m <name>\x1b[92m # Creates <name>.bundle - contains the repo with history\x1b[0m"
+if [[ "$1 $2" == "create bundle" || "$1" == "gicbu" ]]; then
+   [[ "$1" == "gicbu" ]] && shift || shift 2
+   usage="\x1b[95mcreate bundle \x1b[96m(gicbu)\x1b[97m <name>\x1b[92m # Creates <name>.bundle - contains the repo with history\x1b[0m"
    check_params $# 1 "Usage: $usage"
    print_command " git bundle create $1.bundle --all"
    git bundle create $1.bundle --all
@@ -222,6 +251,71 @@ if [[ "$1 $2" == "switch branch" || "$1" == "gisb" ]]; then
    check_params $# 1 "Usage: $usage"
    print_command " git checkout $1"
    git checkout $1
+   exit
+fi
+section="PULL REQUESTS"
+
+if [[ "$1 $2 $3" == "pull request create" || "$1" == "giprc" ]]; then
+   [[ "$1" == "giprc" ]] && shift || shift 3
+   usage="\x1b[95mpull request create \x1b[96m(giprc)\x1b[97m\x1b[92m # Create a pull request for the current branch\x1b[0m"
+   check_params $# 0 "Usage: $usage"
+   print_command " gh pr create --fill"
+   gh pr create --fill
+   exit
+fi
+
+if [[ "$1 $2 $3" == "pull request view" || "$1" == "giprv" ]]; then
+   [[ "$1" == "giprv" ]] && shift || shift 3
+   usage="\x1b[95mpull request view \x1b[96m(giprv)\x1b[97m\x1b[0m"
+   check_params $# 0 "Usage: $usage"
+   print_command " gh pr view"
+   gh pr view
+   exit
+fi
+
+if [[ "$1 $2 $3 $4 $5" == "pull request add general comment" || "$1" == "gipragc" ]]; then
+   [[ "$1" == "gipragc" ]] && shift || shift 5
+   usage="\x1b[95mpull request add general comment \x1b[96m(gipragc)\x1b[97m <comment> [pr_number]\x1b[0m"
+   check_params $# 1 "Usage: $usage"
+   print_command " gh pr comment $2 --body \"$1\""
+   gh pr comment $2 --body "$1"
+   exit
+fi
+
+if [[ "$1 $2 $3 $4" == "pull request view comments" || "$1" == "giprvc" ]]; then
+   [[ "$1" == "giprvc" ]] && shift || shift 4
+   usage="\x1b[95mpull request view comments \x1b[96m(giprvc)\x1b[97m [pr_number]\x1b[0m"
+   check_params $# 0 "Usage: $usage"
+   print_command " if [ -n \"$1\" ]; then; n=$1; else; n=$(gh pr view --json number --jq .number) || return; fi; echo \"=== PR #$n: conversation ===\"; gh pr view \"$n\" --json comments --jq '.comments[] | \"[\(.createdAt)] \(.author.login):\n\(.body)\n\"'; echo \"=== Review summaries ===\"; gh pr view \"$n\" --json reviews --jq '.reviews[] | \"[\(.submittedAt)] \(.author.login) (\(.state)):\n\(.body)\n\"'; echo \"=== Inline code comments ===\"; gh api \"repos/{owner}/{repo}/pulls/$n/comments\" --paginate --jq '.[] | \"[\(.created_at)] \(.user.login) on \(.path):\(.line // .original_line)\n\(.body)\n\"'"
+   if [ -n "$1" ]; then
+     n=$1
+   else
+     n=$(gh pr view --json number --jq .number) || return
+   fi
+   echo "=== PR #$n: conversation ==="
+   gh pr view "$n" --json comments --jq '.comments[] | "[\(.createdAt)] \(.author.login):\n\(.body)\n"'
+   echo "=== Review summaries ==="
+   gh pr view "$n" --json reviews --jq '.reviews[] | "[\(.submittedAt)] \(.author.login) (\(.state)):\n\(.body)\n"'
+   echo "=== Inline code comments ==="
+   gh api "repos/{owner}/{repo}/pulls/$n/comments" --paginate --jq '.[] | "[\(.created_at)] \(.user.login) on \(.path):\(.line // .original_line)\n\(.body)\n"'
+   exit
+fi
+
+if [[ "$1 $2 $3" == "pull request assign" || "$1" == "gipra" ]]; then
+   [[ "$1" == "gipra" ]] && shift || shift 3
+   usage="\x1b[95mpull request assign \x1b[96m(gipra)\x1b[97m <username> [pr_number]\x1b[0m"
+   check_params $# 1 "Usage: $usage"
+   print_command " gh pr edit $2 --add-assignee $1"
+   gh pr edit $2 --add-assignee $1
+   exit
+fi
+
+if [[ "$1 $2 $3 $4" == "pull request add reviewer" || "$1" == "giprar" ]]; then
+   [[ "$1" == "giprar" ]] && shift || shift 4
+   usage="\x1b[95mpull request add reviewer \x1b[96m(giprar)\x1b[97m <username> [pr_number]\x1b[0m"
+   check_params $# 1 "Usage: $usage"
+   print_command " gh pr edit $2 --add-reviewer $1"
+   gh pr edit $2 --add-reviewer $1
    exit
 fi
 
